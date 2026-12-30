@@ -9,8 +9,13 @@ package-mode = false
 [tool.poetry.dependencies]
 python = "^3.11"
 mcp = "~=1.12.2"
+# MCP 1.12 imports eval_type_backport, which Pydantic 2.14 no longer exposes.
+pydantic = "<2.14"
 uvicorn = "~=0.30.1"
 httpx = "~=0.27.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8,<10"
 
 [build-system]
 requires = ["poetry-core"]

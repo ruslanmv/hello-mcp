@@ -111,3 +111,8 @@ clean: ## Stop all servers and remove the virtual environment and build artifact
 	@find . -type f -name "*.pyc" -delete
 	@find . -type d -name "__pycache__" -delete
 	@echo "--- Cleanup complete. ---"
+
+.PHONY: calibrate-stdio
+CALIBRATION_PYTHON ?= $(VENV_NAME)/bin/python
+calibrate-stdio: ## Check the pinned stdio greeting once without installing or registering
+	@$(CALIBRATION_PYTHON) -I -B scripts/hello_calibration.py
